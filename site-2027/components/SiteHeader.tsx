@@ -1,6 +1,6 @@
 'use client';
 // Site header for the Residency 2027 site (from the opening round winner's bar).
-// Wordmark left, "Residency · March 2027" centred (wide screens), section links, 日本語 and
+// Wordmark left, "Residency · April 2027" centred (wide screens), section links, 日本語 and
 // the Apply pill on the right. Transparent over the hero ('overlay'); past 80px of scroll,
 // or from the start with variant 'solid', it gets a blurred night backdrop and a hairline.
 // Below 820px: wordmark, Apply and a Menu button that opens a full-screen overlay
@@ -12,7 +12,6 @@ import s from './SiteHeader.module.css';
 
 
 export function SiteHeader({ variant = 'overlay', r = residency }: { variant?: 'overlay' | 'solid'; r?: Residency }) {
-  const NEW_TAB = <span className={s.sr}> {r.newTab}</span>;
   const ja = r.langSwitch; // the other language's homepage
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -85,8 +84,8 @@ export function SiteHeader({ variant = 'overlay', r = residency }: { variant?: '
               </li>
             </ul>
           </nav>
-          <a className={s.cta} href={r.applyHref} target="_blank" rel="noopener noreferrer">
-            {r.navCta}{NEW_TAB}
+          <a className={s.cta} href={r.applyHref}>
+            {r.navCta}
           </a>
           <button
             ref={menuBtn} type="button" className={s.menuBtn}
@@ -111,8 +110,8 @@ export function SiteHeader({ variant = 'overlay', r = residency }: { variant?: '
             <a className={s.menuLink} href={ja.href} lang={ja.lang} hrefLang={ja.lang} onClick={leave}>{ja.label}</a>
           </li>
         </ul>
-        <a className={s.menuApply} href={r.applyHref} target="_blank" rel="noopener noreferrer" onClick={leave}>
-          {r.apply}<span aria-hidden="true">↗</span>{NEW_TAB}
+        <a className={s.menuApply} href={r.applyHref} onClick={leave}>
+          {r.apply}<span aria-hidden="true">→</span>
         </a>
       </div>
     </>

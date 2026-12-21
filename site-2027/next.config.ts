@@ -1,4 +1,6 @@
 import type { NextConfig } from 'next';
+import { PHASE_PRODUCTION_BUILD } from 'next/constants';
+import { checkAdmissionsBuild } from './lib/server/admissions';
 
 // Every page the 2026 static site (new-site/) served on www.miraitech.city, sent
 // permanently to its closest home here, so indexed pages and inbound links keep
@@ -32,4 +34,8 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default function config(phase: string): NextConfig {
+  // Next also loads production build config for its standalone type generator.
+  if (phase === PHASE_PRODUCTION_BUILD && process.argv[2] !== 'typegen') checkAdmissionsBuild();
+  return nextConfig;
+}

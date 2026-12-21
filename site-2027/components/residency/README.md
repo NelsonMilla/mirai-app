@@ -1,6 +1,6 @@
 # Residency 2027 homepage — section system
 
-The homepage is the landing page for the **Mirai Tech City Residency, March 2027**
+The homepage is the landing page for the **Mirai Tech City Residency, April 2027**
 (brief: `site-2027/brief.md`). Its look comes from the opening round's winner
 (`/lab/a`, "Monument": giant word behind the real summit, now JAPAN). Every section follows
 these rules so the page reads as one piece.
@@ -67,8 +67,8 @@ these rules so the page reads as one piece.
 8. **CTA:** ONE primary button style everywhere (homepage, header, blog): the
    dawn-gold pill — background `var(--accent)`, near-black text, border-radius
    999px, mono 11–12px uppercase tracked label (`residency.apply` →
-   `residency.applyHref`, `target="_blank" rel="noopener"`). Secondary is a text
-   link (`residency.talk`). The page offers the primary button in the opening,
+   `residency.applyHref`, same-tab `/apply` or `/jp/apply`). The page offers this
+   application button in the opening,
    once mid-page (after Cohort 0's companies) and in the final call.
 9. **Repetition budget:** the Fuji photo appears in the opening and (differently
    cropped) in the month section only. 不死 appears in the opening only (seal +

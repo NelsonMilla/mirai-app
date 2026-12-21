@@ -18,7 +18,7 @@ text (the lines starting with `>`), then ask Claude to put it into the site.
 ## Browser tab and search results
 
 **Page title** `seo.title`
-> Mirai Tech City Residency · Mount Fuji and Kobe · March 2027
+> Mirai Tech City Residency · Mount Fuji and Kobe · April 2027
 
 **Search and share description** `seo.description`
 > A one-month residency in Japan for early-stage regenerative medicine startups: three weeks of focused work at Mount Fuji, a week of meetings in Kobe, and a Demo Day with investors including Tim Draper.
@@ -28,23 +28,17 @@ text (the lines starting with `>`), then ask Claude to put it into the site.
 ## Buttons and links (used all over the page)
 
 **Main button** `apply`
-> Apply for March 2027
+> Apply for April 2027
 
-**Main button links to** `applyHref` *(not confirmed: this is still the August 2026 sprint form)*
-> https://form.typeform.com/to/sG9eS2Ok
-
-**Second link** `talk`
-> Talk to us first
-
-**Second link goes to** `talkHref`
-> https://calendly.com/nelson-frontierhumans/mtc-acceleration-sprint
+**Main button links to** `applyHref`
+> /apply
 
 ---
 
 ## Header
 
 **Line under "Mirai Tech City"** `hero.eyebrow` *(the same text is the eyebrow in the opening)*
-> Residency · March 2027
+> Residency · April 2027
 
 **Menu links** `nav`
 > - Program
@@ -330,7 +324,7 @@ two or more sit in two columns.
 > - Building tools, devices, data or services that regenerative medicine depends on
 
 **Eyebrow, final call** `final.eyebrow`
-> Residency · March 2027
+> Residency · April 2027
 
 **Headline, final call** `final.headline` *(set very large: keep it short)*
 > Join the next cohort
@@ -343,7 +337,7 @@ two or more sit in two columns.
 ## Footer
 
 **Line under "Mirai Tech City"** `footerLine`
-> Residency · March 2027 · Mount Fuji → Kobe
+> Residency · April 2027 · Mount Fuji → Kobe
 
 **Contact email** `components/SiteFooter.tsx`
 > team@miraitech.city
@@ -394,8 +388,7 @@ literal: what is in the frame, no story.
 **Apply, closing photo** `photoText.people-group-night-street-01`
 > A large group posing close together on a night street, smiling at the camera.
 
-**Small labels** `ui`, `newTab`
-> - Opens a new tab: (opens in a new tab)
+**Small labels** `ui`
 > - Menu button: Menu
 > - Close button: Close
 > - Video buttons: Play / Pause

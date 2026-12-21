@@ -34,7 +34,7 @@ export function Closing() {
           <h2 id="wj-apply-title" className={s.h2}>{residency.final.headline}</h2>
           <p className={s.sub}>{residency.hero.sub}</p>
           <div className={s.actions}>
-            <a className="btn accent" href={residency.applyHref} target="_blank" rel="noopener">{residency.apply}</a>
+            <a className="btn accent" href={residency.applyHref}>{residency.apply}</a>
             <a className={s.link} href="/#program">{t.programLink}<span className={s.arrow} aria-hidden="true">→</span></a>
           </div>
         </div>

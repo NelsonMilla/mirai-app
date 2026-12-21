@@ -14,7 +14,6 @@ const KEY = 'people-group-night-street-01';
 const CROWD = photos.find(p => p.src.endsWith(`/${KEY}.webp`))!;
 
 export function Apply({ r = residency }: { r?: Residency } = {}) {
-  const NEW_TAB = <span className={s.sr}> {r.newTab}</span>;
   const alt = r.photoText[KEY]?.alt ?? CROWD.alt;
   return (
     <section id="apply" className={s.apply} aria-labelledby="apply-fit">
@@ -51,12 +50,9 @@ export function Apply({ r = residency }: { r?: Residency } = {}) {
           <p className="eyebrow">{r.final.eyebrow}</p>
           <h2 id="apply-final" className={s.head}>{r.final.headline}</h2>
           <p className={s.body}>{r.final.body}</p>
-          <div className={s.actions}>
-            <a className={s.pill} href={r.applyHref} target="_blank" rel="noopener">
-              {r.apply}<span className={s.arrow} aria-hidden="true">↗</span>{NEW_TAB}
-            </a>
-            <a className={s.talk} href={r.talkHref} target="_blank" rel="noopener">{r.talk}{NEW_TAB}</a>
-          </div>
+          <a className={s.pill} href={r.applyHref}>
+            {r.apply}<span className={s.arrow} aria-hidden="true">→</span>
+          </a>
         </div>
       </div>
     </section>
