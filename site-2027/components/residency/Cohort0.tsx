@@ -136,8 +136,8 @@ export function Cohort0({ r = residency }: { r?: Residency } = {}) {
               {c.companies.map(name => <li key={name}>{name}</li>)}
             </ul>
             <p className={s.note}>{c.note}</p>
-            <a className={s.cta} href={r.applyHref} target="_blank" rel="noopener">
-              {r.apply}<span className={s.arrow} aria-hidden="true">↗</span><span className={s.sr}> {r.newTab}</span>
+            <a className={s.cta} href={r.applyHref}>
+              {r.apply}<span className={s.arrow} aria-hidden="true">→</span>
             </a>
           </div>
 

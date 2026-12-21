@@ -167,10 +167,6 @@
 .cta:hover { background: var(--ink); transform: translateY(-1px); }
 .cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .arrow { font-family: var(--font); font-size: 15px; letter-spacing: 0; }
-.sr {
-  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
-}
 
 .film { margin: 0; }
 .frame { aspect-ratio: 16 / 9; overflow: hidden; background: #0b0d14; }

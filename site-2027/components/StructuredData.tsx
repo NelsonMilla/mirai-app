@@ -4,7 +4,7 @@ import { residencyJa } from '@/content/residency.ja';
 
 // schema.org data for the homepage: who we are (Organization), the site (WebSite,
 // both languages), and the 2026 edition as an EventSeries with its parts.
-// The 2027 residency is listed with month precision (March 2027) until exact dates are set.
+// The 2027 residency is listed with month precision (April 2027) until exact dates are set.
 const place = {
   '@type': 'Place',
   name: 'Kobe, Japan',
@@ -38,9 +38,9 @@ export function StructuredData({ lang = 'en' }: { lang?: 'en' | 'ja' }) {
             name: r.seo.title,
             description: r.seo.description,
             inLanguage: lang,
-            // Month precision until exact dates are set (March 2027).
-            startDate: '2027-03',
-            endDate: '2027-03',
+            // Month precision until exact dates are set (April 2027).
+            startDate: '2027-04',
+            endDate: '2027-04',
             eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
             eventStatus: 'https://schema.org/EventScheduled',
             location: [

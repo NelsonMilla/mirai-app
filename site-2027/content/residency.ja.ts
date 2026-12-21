@@ -8,19 +8,18 @@ import { residency, type Residency } from './residency';
 export const residencyJa: Residency = {
   ...residency,
 
-  // TODO: confirm this is the residency form (it was the Aug 2026 sprint form).
-  apply: '2027年3月に応募する',
-  talk: 'まずは相談する',
+  applyHref: '/jp/apply',
+  apply: '2027年4月に応募する',
 
   seo: {
-    title: 'Mirai Tech City レジデンシー｜富士山と神戸｜2027年3月',
+    title: 'Mirai Tech City レジデンシー｜富士山と神戸｜2027年4月',
     description:
       '日本で過ごす1か月のレジデンシー。創業初期の再生医療スタートアップが、富士山で3週間集中して取り組み、神戸で1週間の面談を行い、ティム・\u2060ドレイパー氏ら投資家を迎えるデモデイに臨みます。',
   },
 
   hero: {
     ...residency.hero,
-    eyebrow: 'レジデンシー・2027年3月',
+    eyebrow: 'レジデンシー・2027年4月',
     sub: '創業初期の再生医療スタートアップのための、1か月のレジデンシーです。富士山のふもとで3週間集中して取り組み、神戸で1週間の面談を行い、ティム・\u2060ドレイパー氏ら投資家を迎えるデモデイに臨みます。',
     // The giant Latin word (hero.word, "Japan") sits behind the summit; pre is the line above it.
     pre: 'バイオテックで起業するなら',
@@ -141,7 +140,7 @@ export const residencyJa: Residency = {
   },
 
   final: {
-    eyebrow: 'レジデンシー・2027年3月',
+    eyebrow: 'レジデンシー・2027年4月',
     headline: '次のコホートへ',
     body: '創業初期の再生医療スタートアップの応募を受け付けています。',
   },
@@ -157,8 +156,7 @@ export const residencyJa: Residency = {
   navCta: '応募する',
   home: '/jp',
   langSwitch: { href: '/', label: 'English', lang: 'en' },
-  footerLine: 'レジデンシー・2027年3月・富士山 → 神戸',
-  newTab: '（新しいタブで開きます）',
+  footerLine: 'レジデンシー・2027年4月・富士山 → 神戸',
   fujiAlt: '静かな湖の向こうに見える、朝日の富士山',
   photoText: {
     // Kobe week + Demo Day (content/photos-kobe.json)

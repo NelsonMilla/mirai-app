@@ -33,7 +33,6 @@ const out = (t: number) => 1 - Math.pow(1 - t, 3);
 const VARS = ['--zoom', '--sink', '--copy', '--sun', '--survey', '--dark', '--legend', '--fill'];
 
 export function Opening({ r = residency }: { r?: Residency } = {}) {
-  const NEW_TAB = <span className={s.sr}> {r.newTab}</span>;
   const SURVEY = r.hero.survey;
   const pre = r.hero.pre; // "Build Your Biotech Startup in"
   const word = r.hero.word; // "Japan"
@@ -166,12 +165,9 @@ export function Opening({ r = residency }: { r?: Residency } = {}) {
         <div className={s.foot}>
           <p className={s.lead}>{keepHyphens(lead)}</p>
           <p className={s.rest}>{rest}</p>
-          <div className={s.ctas}>
-            <a className={s.apply} href={r.applyHref} target="_blank" rel="noopener noreferrer">
-              {r.apply}<span className={s.arrow} aria-hidden="true">↗</span>{NEW_TAB}
-            </a>
-            <a className={s.talk} href={r.talkHref} target="_blank" rel="noopener noreferrer">
-              {r.talk}{NEW_TAB}
+          <div className={s.cta}>
+            <a className={s.apply} href={r.applyHref}>
+              {r.apply}<span className={s.arrow} aria-hidden="true">→</span>
             </a>
           </div>
         </div>

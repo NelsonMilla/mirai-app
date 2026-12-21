@@ -1,19 +1,36 @@
-# site-2027 — post-conference site (2026 recap, 2027 teaser)
+# Mirai Tech City · April 2027 residency
 
-Next.js 16 (App Router, TypeScript, plain CSS). Not deployed yet. Reuses the
-`new-site/` design system (DESIGN.md): its tokens, nav, hero, ruled stats grid,
-speaker cards, photo strip, apply block and footer, ported into
-`app/globals.css` and `components/`.
+[www.miraitech.city](https://www.miraitech.city) runs on Vercel. The Next.js 16
+project root is `site-2027/`. Run these commands there with Node 22.18+.
 
+```sh
+npm ci
+npm run dev      # http://localhost:4350
 ```
-npm install
-npm run dev      # http://localhost:4350  (launch config: site-2027)
-npm run build
-```
+
+## Release checklist
+
+1. Run `npm test`, `npm run typecheck`, `npm run test:e2e` and `npm run build`.
+   Follow the [application review](./APPLICATION-REVIEW.md) in both languages.
+2. Check the production Supabase settings and rehearse submissions on a separate
+   staging database using [ADMISSIONS.md](./ADMISSIONS.md). Local development saves
+   preview files only. Record the last working production deployment in Vercel.
+3. [NelsonMilla/mirai-app](https://github.com/NelsonMilla/mirai-app) is upstream.
+   Verify the reviewed release is on the Vercel-linked fork
+   [nelsonFH/mirai-app-nv](https://github.com/nelsonFH/mirai-app-nv) on `main`.
+   Confirm the production deployment succeeded for that fork commit and serves the live domain.
+4. Check `/`, `/jp` and `/why-japan` on the live domain. Verify April 2027 and
+   follow the English and Japanese Apply links to `/apply` and `/jp/apply`.
+
+**Rollback** — Restore the recorded working deployment in Vercel and recheck
+the domain, dates and application links. Keep submitted records in Supabase.
+An older release may still advertise March or link to a previous form.
 
 ## Where things go
 
-- **All copy and numbers:** `content/site.ts`. Components only render it.
+- **Residency copy and dates** live in `content/residency.ts` and
+  `content/residency.ja.ts`. Check the application copy and
+  `components/StructuredData.tsx` when changing the cohort.
 - **Event photos:** put files in `public/img/2026/`, then list them in
   `content/site.ts` → `photos.items`, or attach one to a moment
   (`moments.items[n].photo`).
@@ -23,13 +40,13 @@ npm run build
   from `new-site/` by `npm run speakers:sync` (reads the sheet snapshot in
   `new-site/speakers-data.js`). Commit the output. The script fails if Joe
   Betts-LaCroix ever lands within 8 places of Aubrey de Grey.
-- **"Get notified" link:** `notifyHref` in `content/site.ts`. It is a mailto to
-  team@miraitech.city until there is a signup form.
+- **Applications** use the native forms at `/apply` and `/jp/apply`. Both post to
+  `/api/applications`. The footer contact is team@miraitech.city.
 
 ## Blog (Markdown in the repo)
 
-Posts live in `content/posts/` as Markdown files. Committing one is publishing it:
-Vercel rebuilds on push and the post appears at `/blog/<file-name>`.
+Posts live in `content/posts/` as Markdown files. Published posts appear at
+`/blog/<file-name>` after the release containing them reaches production.
 
 1. Copy `content/posts/_template.md` to `content/posts/<url-slug>.md`.
 2. Fill the frontmatter (`title`, `date`, `summary` are required; `author`,
@@ -58,19 +75,14 @@ Files starting with `_` are ignored. Parsing is `gray-matter` + `marked` in
 `lib/posts.ts`; pages are `app/blog/page.tsx` and `app/blog/[slug]/page.tsx`,
 all generated at build time.
 
-## SEO and the domain switch
+## SEO and redirects
 
-- **Old addresses:** `next.config.ts` 308-redirects every page the 2026 static
-  site served (`/program/`, `/pricing/`, `/summit-i/`, `/jp/summit-i/`,
-  `/citizens/…`, `/conduct/…` and the rest) to its nearest section here, so
-  indexed pages and inbound links survive the switch. Add any new old path there.
-- **Japanese:** `/jp` is the homepage in Japanese, copy in
-  `content/site.ja.ts` (same shape as `site.ts`; draft translation, needs a native
-  review). Both homepages carry hreflang `en` / `ja` / `x-default`, also in the sitemap.
-  The blog is English only.
-- **Structured data:** the homepage has Organization, WebSite and an EventSeries
-  with the 2026 month, both summits and Demo Day (`components/StructuredData.tsx`).
-  Add the 2027 event there once dates exist.
+- **Legacy redirects** in `next.config.ts` map older 2026 paths such as
+  `/program/`, `/pricing/` and `/jp/summit-i/` to their new destinations.
+- **Japanese** is available for the homepage and application. Both have English
+  and Japanese language alternates. The blog, 2026 recap and Why Japan are English only.
+- **Structured data** in `components/StructuredData.tsx` includes the 2026 events
+  and the April 2027 residency with month precision.
 - **Search Console:** set `GOOGLE_SITE_VERIFICATION` in Vercel to the token from
   the HTML-tag method; the meta tag appears on every page.
 - **Speed:** Switzer is self-hosted from `app/fonts/` (ITF Free Font License, via
@@ -82,8 +94,9 @@ all generated at build time.
   `../new-site` at runtime (Vercel deploys one folder). The sync script is the
   only thing that reads `new-site/`, at authoring time.
 - Plain copy: literal titles and body, no jargon.
-- Analytics: PostHog (`components/PostHog.tsx`) and Vercel Web Analytics
-  (`<Analytics />` in `app/shell.tsx`; turn on Web Analytics for the Vercel
-  project). `Apply Clicked` goes to both.
-- Not wired yet: Vercel project, partner logos (the Kobe
-  logo approval ends Dec 15 2026; partner wording rules apply).
+- Enable Web Analytics for the Vercel project. On marketing pages,
+  `components/PostHog.tsx` sends `Apply Clicked` to PostHog and Vercel Web
+  Analytics. Both services skip localhost and the full application flow at
+  `/apply` and `/jp/apply`, including review.
+- Check partner logo permissions before publishing. The Kobe logo approval
+  ended December 15, 2026.

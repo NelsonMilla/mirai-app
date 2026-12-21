@@ -14,26 +14,23 @@
 export const residency = {
   short: 'Residency 2027', // used by the /lab design-round variants only
 
-  // Primary CTA. TODO: confirm this is the residency form (it was the Aug 2026 sprint form).
-  applyHref: 'https://form.typeform.com/to/sG9eS2Ok',
-  talkHref: 'https://calendly.com/nelson-frontierhumans/mtc-acceleration-sprint',
-  apply: 'Apply for March 2027',
-  talk: 'Talk to us first',
+  applyHref: '/apply',
+  apply: 'Apply for April 2027',
 
   seo: {
-    title: 'Mirai Tech City Residency · Mount Fuji and Kobe · March 2027',
+    title: 'Mirai Tech City Residency · Mount Fuji and Kobe · April 2027',
     description:
       'A one-month residency in Japan for early-stage regenerative medicine startups: three weeks of focused work at Mount Fuji, a week of meetings in Kobe, and a Demo Day with investors including Tim Draper.',
   },
 
   // ── Opening ──────────────────────────────────────────────
   hero: {
-    eyebrow: 'Residency · March 2027',
+    eyebrow: 'Residency · April 2027',
     // Used by the /lab design-round variants only (the shipped opening uses pre + word).
     claims: ['A month at Mount Fuji', 'Build your company at Mount Fuji', 'Four weeks in Japan. One Demo Day.'],
     sub: 'A one-month residency for early-stage regenerative medicine startups. Three weeks of focused work at the foot of Mount Fuji, one week of meetings in Kobe, and a Demo Day with investors including Tim Draper.',
     // Used by the /lab design-round variants only (Nelson removed the tags from the opening, Nov 16 2026).
-    meta: ['March 2027', 'Mount Fuji → Kobe', 'Regenerative medicine'],
+    meta: ['April 2027', 'Mount Fuji → Kobe', 'Regenerative medicine'],
     kanji: '不死', // fushi, "without death": one old reading of the name Fuji
     // The giant word set behind the summit, and the line above it.
     pre: 'Build Your Biotech Startup in',
@@ -172,7 +169,7 @@ export const residency = {
 
   // ── Final call ───────────────────────────────────────────
   final: {
-    eyebrow: 'Residency · March 2027',
+    eyebrow: 'Residency · April 2027',
     headline: 'Join the next cohort',
     body: 'Applications are open for early-stage regenerative medicine startups.',
   },
@@ -188,8 +185,7 @@ export const residency = {
   navCta: 'Apply',
   home: '/',
   langSwitch: { href: '/jp', label: '日本語', lang: 'ja' },
-  footerLine: 'Residency · March 2027 · Mount Fuji → Kobe',
-  newTab: '(opens in a new tab)', // screen-reader suffix on links that open a new tab
+  footerLine: 'Residency · April 2027 · Mount Fuji → Kobe',
   // Fuji photo alt (opening and month), and per-language photo text keyed by file name
   // (without .webp). English falls back to content/photos-2026.json.
   fujiAlt: 'Mount Fuji at sunrise, across a still lake',

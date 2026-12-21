@@ -8,7 +8,7 @@ export function NotifyStrip() {
         <p className="eyebrow">{residency.final.eyebrow}</p>
         <p className="ns-h">{residency.final.headline}</p>
       </div>
-      <a className="btn accent" href={residency.applyHref} target="_blank" rel="noopener">{residency.apply}</a>
+      <a className="btn accent" href={residency.applyHref}>{residency.apply}</a>
     </aside>
   );
 }
