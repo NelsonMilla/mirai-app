@@ -300,6 +300,8 @@ h2.big { font-weight: 800; text-transform: uppercase; letter-spacing: -.01em;
 /* figures break out of the column */
 .prose figure { counter-increment: fig; width: min(1080px, 88vw); margin: 2.8em 0 2.8em 50%; transform: translateX(-50%); }
 .prose figure img { filter: sepia(.12) saturate(.9) contrast(1.05) brightness(1.02); width: 100%; height: auto; max-height: 82svh; object-fit: cover; display: block; border: 1px solid var(--line); }
+/* Reserve space for lazy photos so linked interview questions stay in place as images load. */
+.postHero[data-cover-layout="speaker"] + .postBody .prose figure img { aspect-ratio: auto 1024 / 683; }
 /* with the contents rail on the left, figures break out to the right only */
 @media (min-width: 1240px) { .prose figure { width: min(980px, calc(50vw + 350px - 6vw)); margin-left: 0; transform: none; } }
 .prose figcaption { display: flex; gap: 14px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line);

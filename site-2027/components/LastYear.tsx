@@ -48,7 +48,7 @@ export function LastYear() {
         </div>
         <ul className={s.grid}>
           {speakers.map(p => (
-            <li key={p.id} className={s.card}>
+            <li key={p.id} id={`speaker-${p.id}`} className={s.card}>
               <span className={`${s.photo} grain`}>
                 {/* sync-speakers.mjs only lists people with a portrait */}
                 <Image className="grade" src={p.photo!} alt="" fill sizes="(max-width: 640px) 45vw, (max-width: 1100px) 23vw, 220px" />

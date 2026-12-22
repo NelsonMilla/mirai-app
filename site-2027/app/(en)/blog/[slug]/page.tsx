@@ -9,6 +9,7 @@ import { ReadingRail } from '@/components/blog/ReadingRail';
 import { NotifyStrip } from '@/components/blog/NotifyStrip';
 import { PostCard } from '@/components/blog/PostCard';
 import { CATEGORIES, formatDate, getNeighbours, getPost, getPosts, issue } from '@/lib/posts';
+import speakers from '@/content/speakers-2026.json';
 import { site } from '@/content/site';
 
 // Every post is generated at build time; unknown slugs 404.
@@ -53,19 +54,38 @@ export default async function PostPage({ params }: Props) {
   const { next, related } = getNeighbours(post.slug);
 
   // Article structured data for search engines (schema.org BlogPosting).
-  const person = post.interviewee && { '@type': 'Person', name: post.interviewee.name };
-  const company = post.company && { '@type': 'Organization', name: post.company.name, url: post.company.url };
+  const url = `${site.url}/blog/${post.slug}`;
+  const speaker = post.interviewee && speakers.find(s => s.id === post.interviewee?.speakerId);
+  const speakerPath = speaker && `/2026#speaker-${speaker.id}`;
+  const speakerUrl = speakerPath && `${site.url}${speakerPath}`;
+  const company = post.company && {
+    '@type': 'Organization', '@id': post.interviewee ? `${url}#company` : undefined,
+    name: post.company.name, url: post.company.url,
+  };
+  const affiliated = speaker?.affiliation?.split(';').some(role => role.split(',').pop()?.trim() === company?.name);
+  const person = post.interviewee && {
+    '@type': 'Person', '@id': speakerUrl, name: post.interviewee.name, url: speakerUrl,
+    affiliation: affiliated && company ? { '@id': company['@id'] } : undefined,
+  };
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
+    ...(post.interviewee && {
+      '@id': `${url}#article`,
+      genre: 'Interview',
+      inLanguage: 'en',
+      isPartOf: { '@type': 'WebSite', '@id': `${site.url}/#website` },
+      contributor: speakerUrl ? { '@id': speakerUrl } : person,
+      hasPart: post.toc.map(({ id, text }) => ({ '@type': 'WebPageElement', name: text, url: `${url}#${id}` })),
+    }),
     headline: post.interviewee ? post.title : post.seoTitle ?? post.title,
     description: post.seoDescription ?? post.summary,
     articleSection: post.category,
     datePublished: jst(post.date),
     dateModified: jst(post.updated ?? post.date),
     image: [post.shareImage, post.cover ?? site.ogImage].filter(Boolean).map(src => `${site.url}${src}`),
-    url: `${site.url}/blog/${post.slug}`,
-    mainEntityOfPage: `${site.url}/blog/${post.slug}`,
+    url,
+    mainEntityOfPage: url,
     author: { '@type': post.author && post.author !== site.name ? 'Person' : 'Organization', name: post.author ?? site.name },
     publisher: { '@type': 'Organization', '@id': `${site.url}/#org`, name: site.name, url: site.url, sameAs: site.sameAs },
     keywords: post.tags.join(', ') || undefined,
@@ -103,14 +123,14 @@ export default async function PostPage({ params }: Props) {
               {post.company && <span>{post.company.url
                 ? <a href={post.company.url} target="_blank" rel="noopener">{post.company.name} ↗<span className="sr-only"> (opens in a new tab)</span></a>
                 : post.company.name}</span>}
-              <CopyLink />
+              <CopyLink preserveSection={!!post.interviewee} />
             </div>
           </div>
           {post.coverCredit && <p className="heroCredit mono">{post.coverCredit}</p>}
         </header>
 
         <div className="postBody">
-          <ReadingRail toc={post.toc} />
+          <ReadingRail toc={post.toc} preserveSection={!!post.interviewee} />
           <article className="prose" dangerouslySetInnerHTML={{ __html: post.html }} />
 
           <div className="postEnd">
@@ -131,11 +151,14 @@ export default async function PostPage({ params }: Props) {
                       ? <a href={post.company.url} target="_blank" rel="noopener">{post.company.name} ↗<span className="sr-only"> (opens in a new tab)</span></a>
                       : post.company.name}</p>
                     {post.company.line && <p className="cLine">{post.company.line}</p>}
+                    {speakerPath && post.interviewee && (
+                      <p className="cLine">Interview with <Link href={speakerPath}>{post.interviewee.name}</Link></p>
+                    )}
                   </div>
                 )}
               </div>
             )}
-            <CopyLink className="big" />
+            <CopyLink className="big" preserveSection={!!post.interviewee} />
           </div>
         </div>
 

@@ -34,7 +34,9 @@
 }
 @media (min-width: 640px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 20px; } }
 @media (min-width: 1100px) { .grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 44px 24px; } }
-.card { display: flex; flex-direction: column; min-width: 0; }
+.card { display: flex; flex-direction: column; min-width: 0; scroll-margin-top: 120px; }
+/* The sticky jump bar wraps to two lines just above its mobile breakpoint. */
+@media (min-width: 641px) and (max-width: 760px) { .card { scroll-margin-top: 170px; } }
 .photo {
   position: relative; display: block; aspect-ratio: 1; overflow: hidden;
   background: linear-gradient(160deg, var(--indigo), var(--night)); border: 1px solid var(--line);
