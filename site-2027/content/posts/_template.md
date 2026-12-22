@@ -10,14 +10,20 @@ summary: One or two plain sentences, 140–160 characters. Shown on /blog, in se
 category: Companies         # Companies | Science | Residents | Kobe | News (default News)
 author: Nelson Milla        # optional
 authorRole: Co-founder      # optional, shown after the name
+# interviewee:              # optional, for interviews with a 2026 speaker
+#   name: Speaker name
+#   speakerId: speaker_id   # from content/speakers-2026.json
 company:                    # optional
   name: Company name
   url: https://example.com
   line: What the company does, in one sentence (shown at the end)
 cover: /img/blog/url-slug/cover.jpg   # optional; put images in public/img/blog/<url-slug>/
+# coverWidth: 1024          # actual pixel dimensions when using the cover for link previews
+# coverHeight: 683
 coverAlt: What the cover photo shows
 coverCredit: Photo by …      # optional, small credit on the hero
 # coverPosition: 65% 0%      # optional; where the hero crop anchors (x y), default centre
+# coverLayout: speaker      # optional; photo to the right of the title, above it on mobile
 tags: [Founders, Demo Day]  # optional
 # updated: 2026-11-05       # optional; last real edit (search engines read it)
 draft: true                 # true = visible in `npm run dev` only

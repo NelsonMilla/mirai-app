@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import type { TocItem } from '@/lib/post-format';
 import { CopyLink } from './CopyLink';
 
-export function ReadingRail({ toc }: { toc: TocItem[] }) {
+export function ReadingRail({ toc, preserveSection }: { toc: TocItem[]; preserveSection?: boolean }) {
   const [progress, setProgress] = useState(0);
   const [active, setActive] = useState(toc[0]?.id);
 
@@ -50,7 +50,7 @@ export function ReadingRail({ toc }: { toc: TocItem[] }) {
             </>
           )}
           <p className="mono railPct">{Math.round(progress * 100)}% read</p>
-          <CopyLink />
+          <CopyLink preserveSection={preserveSection} />
         </div>
       </aside>
     </>

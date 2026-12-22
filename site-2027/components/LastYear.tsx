@@ -3,15 +3,25 @@
 // keeps Joe Betts-LaCroix away from Aubrey and Natalie de Grey (checked in sync-speakers.mjs
 // for a grid at most 6 across, see .grid in LastYear.module.css).
 import Image from 'next/image';
+import Link from 'next/link';
 import speakers from '@/content/speakers-2026.json';
 import program from '@/content/program-2026.json';
 import { site } from '@/content/site';
+import { getPosts } from '@/lib/posts';
 import s from './LastYear.module.css';
 
 const t = site.lastYear;
 const sessionCount = program.reduce((n, e) => n + e.days.reduce((m, d) => m + d.sessions.filter(x => !('quiet' in x)).length, 0), 0);
 
 export function LastYear() {
+  const interviews = getPosts().filter(post => !post.draft && post.interviewee);
+  function speakerName({ id, name }: (typeof speakers)[number]) {
+    const post = interviews.find(p => p.interviewee?.speakerId === id);
+    if (!post) return name;
+    const label = post.company ? `Read the ${post.company.name} interview` : 'Read the interview';
+    return <Link href={`/blog/${post.slug}`} aria-label={`${name} — ${label}`}>{name}</Link>;
+  }
+
   return (
     <>
       <header className="masthead">
@@ -38,12 +48,12 @@ export function LastYear() {
         </div>
         <ul className={s.grid}>
           {speakers.map(p => (
-            <li key={p.id} className={s.card}>
+            <li key={p.id} id={`speaker-${p.id}`} className={s.card}>
               <span className={`${s.photo} grain`}>
                 {/* sync-speakers.mjs only lists people with a portrait */}
                 <Image className="grade" src={p.photo!} alt="" fill sizes="(max-width: 640px) 45vw, (max-width: 1100px) 23vw, 220px" />
               </span>
-              <span className={s.name}>{p.name}</span>
+              <span className={s.name}>{speakerName(p)}</span>
               {p.affiliation && <span className={s.aff}>{p.affiliation}</span>}
               <span className={s.events}>{p.events.map(e => t.events[e]).join(' · ')}</span>
             </li>
