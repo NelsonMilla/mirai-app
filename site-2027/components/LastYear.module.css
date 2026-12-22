@@ -41,6 +41,8 @@
 }
 .photo img { object-fit: cover; object-position: 50% 28%; }
 .name { margin-top: 14px; font-size: 16px; font-weight: 700; line-height: 1.25; letter-spacing: -.005em; }
+.name a { text-decoration: underline var(--accent); text-underline-offset: .2em; }
+.name a:hover, .name a:focus-visible { color: var(--accent); }
 .aff { margin-top: 6px; font-size: 13px; line-height: 1.45; color: var(--dim); }
 .events { margin-top: 10px; font-family: var(--mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--faint); }
 

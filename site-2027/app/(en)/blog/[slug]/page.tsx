@@ -25,9 +25,12 @@ const jst = (d: string) => `${d}T00:00:00+09:00`;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getPost((await params).slug);
   if (!post) return {};
-  const image = post.shareImage
-    ? { url: post.shareImage, width: 1200, height: 630, alt: post.coverAlt ?? post.title }
-    : post.cover ?? site.ogImage;
+  const preview = post.shareImage ?? post.cover;
+  const image = preview ? {
+    url: preview, alt: post.coverAlt ?? post.title,
+    width: post.shareImage ? 1200 : post.coverWidth,
+    height: post.shareImage ? 630 : post.coverHeight,
+  } : site.ogImage;
   const headline = post.seoTitle ?? post.title;
   const description = post.seoDescription ?? post.summary;
   return {
@@ -50,13 +53,14 @@ export default async function PostPage({ params }: Props) {
   const { next, related } = getNeighbours(post.slug);
 
   // Article structured data for search engines (schema.org BlogPosting).
+  const person = post.interviewee && { '@type': 'Person', name: post.interviewee.name };
+  const company = post.company && { '@type': 'Organization', name: post.company.name, url: post.company.url };
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
-    headline: post.seoTitle ?? post.title,
+    headline: post.interviewee ? post.title : post.seoTitle ?? post.title,
     description: post.seoDescription ?? post.summary,
     articleSection: post.category,
-    wordCount: post.minutes * 220,
     datePublished: jst(post.date),
     dateModified: jst(post.updated ?? post.date),
     image: [post.shareImage, post.cover ?? site.ogImage].filter(Boolean).map(src => `${site.url}${src}`),
@@ -65,7 +69,7 @@ export default async function PostPage({ params }: Props) {
     author: { '@type': post.author && post.author !== site.name ? 'Person' : 'Organization', name: post.author ?? site.name },
     publisher: { '@type': 'Organization', '@id': `${site.url}/#org`, name: site.name, url: site.url, sameAs: site.sameAs },
     keywords: post.tags.join(', ') || undefined,
-    about: post.company ? { '@type': 'Organization', name: post.company.name, url: post.company.url } : undefined,
+    about: person && company ? [person, company] : person ?? company,
   };
 
   return (

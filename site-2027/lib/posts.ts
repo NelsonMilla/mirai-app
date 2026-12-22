@@ -72,6 +72,7 @@ function read(file: string): Omit<Post, 'number'> {
   };
   // YAML turns an unquoted 2026-11-04 into a Date; normalise back to the string.
   const day = (d: unknown) => d instanceof Date ? d.toISOString().slice(0, 10) : String(d);
+  const pixels = (n: unknown) => typeof n === 'number' && Number.isInteger(n) && n > 0 ? n : undefined;
   const category = (data.category ?? 'News') as Category;
   if (!(category in CATEGORIES)) {
     throw new Error(`content/posts/${file}: category "${category}" must be one of ${Object.keys(CATEGORIES).join(', ')}`);
@@ -86,10 +87,15 @@ function read(file: string): Omit<Post, 'number'> {
     category,
     author: data.author ? String(data.author) : undefined,
     authorRole: data.authorRole ? String(data.authorRole) : undefined,
+    interviewee: data.interviewee?.name && data.interviewee.speakerId
+      ? { name: String(data.interviewee.name), speakerId: String(data.interviewee.speakerId) }
+      : undefined,
     company: data.company?.name
       ? { name: String(data.company.name), url: data.company.url, line: data.company.line ? String(data.company.line) : undefined }
       : undefined,
     cover: data.cover ? String(data.cover) : undefined,
+    coverWidth: pixels(data.coverWidth),
+    coverHeight: pixels(data.coverHeight),
     coverAlt: data.coverAlt ? String(data.coverAlt) : undefined,
     coverLayout: data.cover && data.coverLayout === 'speaker' ? 'speaker' : undefined,
     coverPosition: data.coverPosition ? String(data.coverPosition) : undefined,

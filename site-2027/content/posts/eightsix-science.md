@@ -2,12 +2,19 @@
 title: 'Meet the Founders: Daniel Burger, Eightsix Science'
 date: 2026-12-22
 summary: Daniel Burger runs Eightsix Science and co-founded the non-profit Synconetics. He calls death an engineering problem and starts with the brain.
+seoTitle: Daniel Burger of Eightsix Science on Brain Isolation
+seoDescription: Eightsix Science founder Daniel Burger discusses functional brain isolation, progressive brain replacement and why he chose to build his company in Japan.
 category: Companies
 author: Nelson Milla
 authorRole: Co-founder, Mirai Tech City
+interviewee:
+  name: Daniel Burger
+  speakerId: daniel_burger
 company:
   name: Eightsix Science
 cover: /img/blog/eightsix-science/cover-stage.jpg
+coverWidth: 1024
+coverHeight: 683
 coverAlt: Daniel Burger speaking into a microphone beside his slide on brain isolation
 coverLayout: speaker
 coverPosition: 55% 20%
