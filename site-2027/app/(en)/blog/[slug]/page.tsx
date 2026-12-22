@@ -74,15 +74,15 @@ export default async function PostPage({ params }: Props) {
       <a className="skip" href="#main">Skip to content</a>
       <SiteHeader variant="solid" />
       <main className="blog" id="main">
-        <header className={`postHero${post.cover ? ' hasCover' : ''}`}>
+        <header className={`postHero${post.cover ? ' hasCover' : ''}`} data-cover-layout={post.coverLayout}>
           {post.cover && (
-            <>
+            <div className="heroMedia">
               <Image className="heroImg" src={post.cover} alt={post.coverAlt ?? ''} fill priority sizes="100vw"
                 style={post.coverPosition ? { objectPosition: post.coverPosition } : undefined} />
               <span className="heroVeil" />
-            </>
+            </div>
           )}
-          <span className="heroKanji" aria-hidden="true">{CATEGORIES[post.category]}</span>
+          {post.coverLayout !== 'speaker' && <span className="heroKanji" aria-hidden="true">{CATEGORIES[post.category]}</span>}
           <div className="heroTxt">
             <nav className="crumbs mono" aria-label="Breadcrumb">
               <Link href="/blog">Stories</Link><span>→</span>

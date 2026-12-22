@@ -91,6 +91,7 @@ function read(file: string): Omit<Post, 'number'> {
       : undefined,
     cover: data.cover ? String(data.cover) : undefined,
     coverAlt: data.coverAlt ? String(data.coverAlt) : undefined,
+    coverLayout: data.cover && data.coverLayout === 'speaker' ? 'speaker' : undefined,
     coverPosition: data.coverPosition ? String(data.coverPosition) : undefined,
     coverCredit: data.coverCredit ? String(data.coverCredit) : undefined,
     seoTitle: data.seoTitle ? String(data.seoTitle) : undefined,

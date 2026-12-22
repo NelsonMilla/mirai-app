@@ -25,6 +25,7 @@ export type PostMeta = {
   company?: { name: string; url?: string; line?: string };
   cover?: string; // e.g. /img/blog/acme-bio/cover.jpg
   coverAlt?: string;
+  coverLayout?: 'speaker'; // keep the subject clear of the headline
   coverPosition?: string; // CSS object-position for the hero crop, e.g. "65% 0%" (default centre)
   coverCredit?: string;
   seoTitle?: string; // search-result and link-preview title, under 60 characters; the page H1 stays `title`

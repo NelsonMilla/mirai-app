@@ -145,6 +145,11 @@ h2.big { font-weight: 800; text-transform: uppercase; letter-spacing: -.01em;
 .leadStory p { color: rgba(244,243,240,.82); font-size: clamp(15px, 1.3vw, 18px); line-height: 1.55; max-width: 60ch; margin-bottom: 22px; }
 .leadStory:hover h2 { color: var(--accent); }
 .leadStory:hover .arr, .postCard:hover .arr { transform: translateX(6px); color: var(--accent); }
+@media (min-width: 761px) {
+  .leadStory[data-cover-layout="speaker"] { width: 88vw; }
+  .leadStory[data-cover-layout="speaker"] h2 { font-size: min(4.2vw, 58px); max-width: 9.3em; text-wrap: balance; }
+  .leadStory[data-cover-layout="speaker"] .cover img { object-position: var(--cover-position, center); }
+}
 
 /* typographic tile for coverless stories */
 .tile { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
@@ -193,6 +198,7 @@ h2.big { font-weight: 800; text-transform: uppercase; letter-spacing: -.01em;
 .postHero { position: relative; min-height: 64svh; display: flex; align-items: flex-end; overflow: hidden;
   padding: 180px 6vw 64px; }
 .postHero.hasCover { min-height: 88svh; }
+.postHero .heroMedia { position: absolute; inset: 0; }
 .postHero .heroImg { filter: sepia(.12) saturate(.9) contrast(1.05) brightness(1.02); object-fit: cover; animation: heroDrift 24s ease-out both; }
 @keyframes heroDrift { from { transform: scale(1.08); } to { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .postHero .heroImg { animation: none; } }
@@ -207,7 +213,7 @@ h2.big { font-weight: 800; text-transform: uppercase; letter-spacing: -.01em;
 .crumbs { display: flex; align-items: center; gap: 12px; }
 .crumbs a { color: var(--accent); text-decoration: none; }
 .crumbs a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.crumbs span { color: var(--faint); }
+.crumbs span:not(.draftChip) { color: var(--faint); }
 .postHero h1 { margin: 22px 0 22px; font-weight: 900; letter-spacing: -.02em;
   font-size: clamp(38px, 6.6vw, 104px); line-height: .9; max-width: 15ch; text-shadow: 0 2px 40px rgba(0,0,0,.4); }
 .dek { font-size: clamp(17px, 1.6vw, 22px); line-height: 1.5; color: rgba(244,243,240,.86); max-width: 58ch; }
@@ -223,6 +229,25 @@ h2.big { font-weight: 800; text-transform: uppercase; letter-spacing: -.01em;
   letter-spacing: .16em; text-transform: uppercase; padding: 6px 0; }
 .copyLink:hover { text-decoration: underline; text-underline-offset: 4px; }
 .copyLink.big { margin-top: 34px; border: 1px solid rgba(var(--accent-rgb),.4); padding: 12px 20px; border-radius: 3px; }
+
+/* Speaker portraits keep their own space beside the title, then stack on small screens. */
+.postHero[data-cover-layout="speaker"] {
+  background: var(--night); align-items: center; padding-block: 136px 72px; min-height: min(88svh, 960px);
+  .heroMedia { left: 28%; overflow: hidden; }
+  .heroVeil { background:
+    linear-gradient(to right, var(--night), rgba(var(--night-rgb),.85) 18%, transparent 55%),
+    linear-gradient(to top, var(--night), transparent 46%); }
+  .heroTxt { max-width: min(49vw, 840px); }
+  h1 { font-size: min(5.3vw, 88px); line-height: .96; max-width: 9.2em; text-wrap: balance; }
+  @media (max-width: 819px) {
+    display: block; min-height: 0; padding-block: 64px 54px;
+    .heroMedia { position: relative; inset: auto; margin-inline: -6vw; height: clamp(240px, 76vw, 460px); }
+    .heroVeil { background: linear-gradient(to top, var(--night), transparent 55%); }
+    .heroTxt { max-width: none; margin-top: -28px; }
+    h1 { font-size: min(9.55vw, 58px); margin-block: 18px; }
+    .byline { margin-top: 22px; }
+  }
+}
 
 /* ── post: body column + contents rail ── */
 .postBody { position: relative; max-width: 700px; margin: 0 auto; padding: 80px 6vw 0; box-sizing: content-box; }

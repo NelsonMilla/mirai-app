@@ -34,7 +34,8 @@ function Cover({ p, sizes, priority }: { p: PostMeta; sizes: string; priority?: 
 
 export function LeadStory({ p }: { p: PostMeta }) {
   return (
-    <Link className="leadStory" href={`/blog/${p.slug}`}>
+    <Link className="leadStory" href={`/blog/${p.slug}`} data-cover-layout={p.coverLayout}
+      style={p.coverLayout === 'speaker' ? { '--cover-position': p.coverPosition } as React.CSSProperties : undefined}>
       <span className="cover"><Cover p={p} sizes="(max-width: 1440px) 100vw, 1440px" priority /></span>
       <span className="veil" />
       <span className="txt">
